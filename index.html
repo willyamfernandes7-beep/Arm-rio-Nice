@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armário Nice | Consultoria de Estilo e Gestão</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FBF9F6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Armário Nice">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FBF9F6;
+            --text-main: #1A1A1A;
+            --text-muted: #7A7A7A;
+            --accent-color: #2C2C2C;
+            --card-bg: #FFFFFF;
+            --border-color: #E5E0DA;
+            --danger-color: #D32F2F;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --chat-bg: #F4F0EA;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-sans); padding: 20px; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 500px; background: var(--card-bg); padding: 30px 20px 90px 20px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid var(--border-color); position: relative; min-height: 95vh; }
+        header { text-align: center; margin-bottom: 25px; }
+        header h1 { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        header p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-muted); margin-top: 2px; }
+        .app-section { display: none; }
+        .app-section.active { display: block; }
+        .section-title { font-family: var(--font-serif); font-size: 1.5rem; margin: 20px 0 15px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-family: var(--font-sans); font-size: 0.85rem; outline: none; }
+        .photo-placeholder { width: 100%; height: 100px; border: 1px dashed #B5AFA7; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; background: var(--bg-color); }
+        .photo-placeholder span { font-size: 0.75rem; color: var(--text-muted); }
+        .btn-primary { width: 100%; padding: 12px; background: var(--accent-color); color: #FFF; border: none; border-radius: 8px; font-family: var(--font-sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; cursor: pointer; margin-top: 5px; }
+        .btn-secondary { width: 100%; padding: 10px; background: none; border: 1px solid var(--accent-color); color: var(--accent-color); border-radius: 8px; font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; margin-top: 5px; }
+        .grid-closet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .clothing-card { background: #FFF; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+        .clothing-card img { width: 100%; height: 130px; object-fit: cover; display: block; background: #F0F0F0; }
+        .card-info { padding: 10px; flex-grow: 1; }
+        .card-info h3 { font-size: 0.8rem; font-weight: 500; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-info p { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; }
+        .card-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; z-index: 10; }
+        .btn-card-action { background: rgba(255,255,255,0.95); border: none; width: 26px; height: 26px; border-radius: 50%; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        .editorial-box { background: var(--bg-color); border: 1px solid var(--border-color); padding: 14px; border-radius: 10px; margin-bottom: 15px; font-size: 0.8rem; line-height: 1.5; }
+        .editorial-box h4 { text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 4px; color: var(--accent-color); display: flex; align-items: center; gap: 4px; }
+        .bottom-nav { position: absolute; bottom: 0; left: 0; right: 0; height: 65px; background: #FFF; border-top: 1px solid var(--border-color); display: flex; justify-content: space-around; align-items: center; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
+        .nav-item { background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 0.6rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.5px; gap: 2px; }
+        .nav-item .icon { font-size: 1.2rem; }
+        .nav-item.active { color: var(--text-main); font-weight: 600; }
+        .empty-state { grid-column: span 2; text-align: center; padding: 25px 10px; color: var(--text-muted); font-size: 0.8rem; font-style: italic; }
+        .badge-alert { background: #FFF4E5; color: #B25E00; padding: 3px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; display: inline-block; margin-top: 4px; }
+
+        /* CHATBOT */
+        .chat-toggle { position: fixed; bottom: 85px; right: calc(50% - 250px + 20px); width: 56px; height: 56px; border-radius: 50%; background: var(--accent-color); color: white; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 1.5rem; cursor: pointer; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+        @media (max-width: 500px) { .chat-toggle { right: 20px; } }
+        .chat-window { position: fixed; bottom: 150px; right: calc(50% - 250px + 20px); width: 300px; height: 400px; background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid var(--border-color); display: none; flex-direction: column; z-index: 999; overflow: hidden; }
+        @media (max-width: 500px) { .chat-window { right: 10px; width: 280px; } }
+        .chat-window.open { display: flex; }
+        .chat-header { background: var(--accent-color); color: white; padding: 12px 16px; font-family: var(--font-serif); font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header button { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
+        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; background: var(--chat-bg); display: flex; flex-direction: column; gap: 8px; }
+        .message { max-width: 85%; padding: 8px 12px; border-radius: 12px; font-size: 0.75rem; line-height: 1.4; word-wrap: break-word; }
+        .message.user { align-self: flex-end; background: var(--accent-color); color: white; }
+        .message.bot { align-self: flex-start; background: white; border: 1px solid var(--border-color); }
+        .chat-input-area { padding: 8px; display: flex; gap: 6px; border-top: 1px solid var(--border-color); }
+        .chat-input-area input { flex: 1; padding: 8px; border: 1px solid var(--border-color); border-radius: 20px; font-family: var(--font-sans); font-size: 0.75rem; }
+        .chat-input-area button { background: var(--accent-color); color: white; border: none; border-radius: 20px; padding: 8px 14px; font-family: var(--font-sans); font-size: 0.7rem; text-transform: uppercase; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Armário Nice</h1>
+            <p>Seu Estilo. Curadoria Inteligente.</p>
+        </header>
+
+        <section id="sec-closet" class="app-section active">
+            <div style="background: #FCFCFC; padding: 15px; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 15px;">
+                <div class="form-group"><label>Nome da Peça</label><input type="text" id="itemName" placeholder="Ex: Casaco de Lã Preto"></div>
+                <div class="form-group"><label>Categoria de IA</label><select id="itemCategory"><option value="Superiores_Quentes">Parte Superior - Quente (Casacos, Sobretudos)</option><option value="Superiores_Leves">Parte Superior - Leve (Camisas, T-Shirts)</option><option value="Inferiores">Parte Inferior (Calças, Saias)</option><option value="Calçados">Calçados</option></select></div>
+                <div class="form-group"><label>Atributo / Cor Principal</label><select id="itemColor"><option value="Preto">Preto Estrito</option><option value="Bege">Bege / Neutro Crú</option><option value="Cinza">Cinza Chumbo</option><option value="Branco">Branco Óptico</option></select></div>
+                <div class="form-group"><label>Imagem</label><input type="file" id="itemFile" accept="image/*" style="display:none;"><div class="photo-placeholder" id="uploadPlaceholder"><span id="uploadStatus">Tirar foto / Upload</span></div></div>
+                <button class="btn-primary" id="btnSave">Registar Peça</button>
+            </div>
+            <h2 class="section-title">Meu Inventário</h2>
+            <div class="grid-closet" id="closetGrid"></div>
+        </section>
+
+        <section id="sec-daily" class="app-section">
+            <div class="editorial-box" style="background-color:#F4F0EA;">
+                <h4> Ajuste do Motor de Estilo (Filtro Climático)</h4>
+                <select id="weatherSimulate" style="padding:6px;border-radius:6px;font-size:0.75rem;width:100%;margin-top:8px;" onchange="renderAll()">
+                    <option value="frio">Paris / Inverno (12°C)</option>
+                    <option value="moderado">Lisboa / Outono (19°C)</option>
+                    <option value="quente">Luanda / Verão (28°C)</option>
+                </select>
+            </div>
+            <div class="editorial-box"><h4> Consultoria de Estilo</h4><p id="iaJustification">A carregar sugestão...</p></div>
+            <h2 class="section-title">Visual Recomendado</h2>
+            <div class="grid-closet" id="dailyLookGrid"></div>
+            <div id="actionWearArea" style="margin-top:15px;display:none;"><button class="btn-secondary" onclick="wearLookToday()">Simular: Vestir este Look hoje</button></div>
+        </section>
+
+        <section id="sec-laundry" class="app-section">
+            <div class="editorial-box" style="border-left:3px solid var(--danger-color);"><h4> Logística Preventiva</h4><p>Peças sujas não entram no Daily Look.</p></div>
+            <h2 class="section-title">Roupas na Lavandaria</h2>
+            <div class="grid-closet" id="laundryGrid"></div>
+        </section>
+
+        <section id="sec-trip" class="app-section">
+            <div class="editorial-box" style="background:#EAE6DF;"><h4> Mala Inteligente</h4><p>Cruza roupas limpas com destino.</p></div>
+            <h2 class="section-title">Bagagem Cápsula</h2><div class="grid-closet" id="tripGrid"></div>
+            <h2 class="section-title">Diagnóstico</h2><div class="editorial-box" id="metricsBox"></div>
+        </section>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('sec-closet', this)"><span class="icon">👕</span><span>Closet</span></button>
+            <button class="nav-item" onclick="switchTab('sec-daily', this)"><span class="icon">✨</span><span>Daily</span></button>
+            <button class="nav-item" onclick="switchTab('sec-laundry', this)"><span class="icon">🧺</span><span>Lavandaria</span></button>
+            <button class="nav-item" onclick="switchTab('sec-trip', this)"><span class="icon">📊</span><span>Métricas</span></button>
+        </nav>
+    </div>
+
+    <!-- CHATBOT -->
+    <button class="chat-toggle" id="chatToggle">💬</button>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header"><span>✨ Nice Bot</span><button onclick="toggleChat()">✕</button></div>
+        <div class="chat-messages" id="chatMessages"><div class="message bot">Olá! Sou o Nice Bot. Como posso ajudar?</div></div>
+        <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Escreva..." onkeydown="if(event.key==='Enter') sendMessage()"><button onclick="sendMessage()">Enviar</button></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'armarioNice_v2_data';
+        const itemNameInput = document.getElementById('itemName');
+        const itemCategorySelect = document.getElementById('itemCategory');
+        const itemColorSelect = document.getElementById('itemColor');
+        const itemFileInput = document.getElementById('itemFile');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const btnSave = document.getElementById('btnSave');
+        const closetGrid = document.getElementById('closetGrid');
+        const laundryGrid = document.getElementById('laundryGrid');
+        const dailyLookGrid = document.getElementById('dailyLookGrid');
+        const tripGrid = document.getElementById('tripGrid');
+        const weatherSimulate = document.getElementById('weatherSimulate');
+        const iaJustification = document.getElementById('iaJustification');
+        const actionWearArea = document.getElementById('actionWearArea');
+        const metricsBox = document.getElementById('metricsBox');
+        let currentImgBase64 = "";
+        let currentSuggestedIds = [];
+
+        function switchTab(id, btn){ document.querySelectorAll('.app-section').forEach(s=>s.classList.remove('active')); document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active')); document.getElementById(id).classList.add('active'); btn.classList.add('active'); renderAll(); }
+        uploadPlaceholder.addEventListener('click',()=>itemFileInput.click());
+        itemFileInput.addEventListener('change',function(){
+            const f=this.files[0]; if(f){
+                const r=new FileReader(); uploadStatus.textContent="A processar...";
+                r.onload=e=>{ currentImgBase64=e.target.result; uploadStatus.textContent=" Imagem Pronta"; };
+                r.readAsDataURL(f);
+            }
+        });
+        btnSave.addEventListener('click',()=>{
+            const n=itemNameInput.value.trim(), cat=itemCategorySelect.value, col=itemColorSelect.value;
+            if(!n){itemNameInput.focus();return;}
+            const newItem={id:Date.now(),name:n,category:cat,color:col,image:currentImgBase64||"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=150&auto=format&fit=crop&q=60",status:'limpo',uses:0};
+            let db=JSON.parse(localStorage.getItem(STORAGE_KEY))||[]; db.push(newItem); localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+            itemNameInput.value=""; currentImgBase64=""; uploadStatus.textContent="Tirar foto / Upload"; renderAll();
+        });
+        window.changeStatus=function(id,st){
+            let db=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+            db=db.map(i=>{if(i.id===id) i.status=st; return i;});
+            localStorage.setItem(STORAGE_KEY,JSON.stringify(db)); renderAll();
+        };
+        window.deleteItem=function(id){
+            let db=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+            db=db.filter(i=>i.id!==id); localStorage.setItem(STORAGE_KEY,JSON.stringify(db)); renderAll();
+        };
+        window.wearLookToday=function(){
+            if(currentSuggestedIds.length===0) return;
+            let db=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+            db=db.map(i=>{ if(currentSuggestedIds.includes(i.id)){i.status='sujo'; i.uses+=1;} return i; });
+            localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+            alert("Visual registado! Peças enviadas para Lavandaria."); renderAll();
+        };
+
+        function renderAll(){
+            let db=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+            let limpas=db.filter(i=>i.status==='limpo'), sujas=db.filter(i=>i.status==='sujo');
+            closetGrid.innerHTML=""; laundryGrid.innerHTML=""; dailyLookGrid.innerHTML=""; tripGrid.innerHTML=""; metricsBox.innerHTML="";
+            if(db.length===0) closetGrid.innerHTML='<div class="empty-state">Armário vazio.</div>';
+            else db.forEach(item=>{
+                let card=document.createElement('div'); card.className="clothing-card";
+                card.innerHTML=`<div class="card-actions">${item.status==='limpo'?`<button class="btn-card-action" onclick="changeStatus(${item.id},'sujo')">🧺</button>`:''}<button class="btn-card-action" style="color:var(--danger-color)" onclick="deleteItem(${item.id})">✕</button></div><img src="${item.image}"><div class="card-info"><h3>${item.name}</h3><p>${item.color} • Usado ${item.uses}x</p>${item.status==='sujo'?'<span class="badge-alert" style="background:#FEE2E2;color:#991B1B;">Sujo</span>':'<span class="badge-alert" style="background:#D1FAE5;color:#065F46;">Disponível</span>'}</div>`;
+                closetGrid.appendChild(card);
+            });
+            if(sujas.length===0) laundryGrid.innerHTML='<div class="empty-state">Tudo limpo!</div>';
+            else sujas.forEach(item=>{
+                let card=document.createElement('div'); card.className="clothing-card";
+                card.innerHTML=`<div class="card-actions"><button class="btn-card-action" style="background:#D1FAE5;color:#065F46" onclick="changeStatus(${item.id},'limpo')">✔️</button></div><img src="${item.image}"><div class="card-info"><h3>${item.name}</h3><p>Lavar a 30°C</p></div>`;
+                laundryGrid.appendChild(card);
+            });
+            let weather=weatherSimulate.value, supKey="Superiores_Leves", just="";
+            if(weather==='frio'){supKey="Superiores_Quentes"; just="Clima frio (12°C). Sugestão com proteção térmica.";}
+            else if(weather==='moderado'){supKey="Superiores_Quentes"; just="Clima ameno (19°C). Sobreposição leve ideal.";}
+            else{supKey="Superiores_Leves"; just="Clima quente (28°C). Fluidez e conforto respirável.";}
+            let sup=limpas.find(i=>i.category===supKey), inf=limpas.find(i=>i.category==="Inferiores"), calc=limpas.find(i=>i.category==="Calçados");
+            if(sup && inf && calc){
+                iaJustification.textContent=just; actionWearArea.style.display="block"; currentSuggestedIds=[sup.id,inf.id,calc.id];
+                [sup,inf,calc].forEach(item=>{
+                    let card=document.createElement('div'); card.className="clothing-card";
+                    card.innerHTML=`<img src="${item.image}"><div class="card-info"><h3>${item.name}</h3><p>${item.category.replace('_',' ')} • ${item.color}</p></div>`;
+                    dailyLookGrid.appendChild(card);
+                });
+            } else {
+                iaJustification.textContent="Look incompleto. Precisa de superior, inferior e calçado disponíveis.";
+                actionWearArea.style.display="none";
+            }
+            let maisUsadas=[...limpas].sort((a,b)=>b.uses-a.uses).slice(0,4);
+            if(maisUsadas.length===0) tripGrid.innerHTML='<div class="empty-state">Adicione peças para sugestão de mala.</div>';
+            else maisUsadas.forEach(item=>{
+                let card=document.createElement('div'); card.className="clothing-card";
+                card.innerHTML=`<img src="${item.image}"><div class="card-info"><h3>${item.name}</h3><p>Essencial para Viagem</p></div>`;
+                tripGrid.appendChild(card);
+            });
+            let total=db.length, taxa=total?Math.round((limpas.length/total)*100):0;
+            metricsBox.innerHTML=`<p><strong>Total:</strong> ${total}</p><p><strong>Disponíveis:</strong> ${limpas.length} (${taxa}%)</p><p>Filosofia cápsula com tons neutros.</p>`;
+        }
+
+        // Chatbot
+        const chatToggle=document.getElementById('chatToggle'), chatWindow=document.getElementById('chatWindow'), chatMessages=document.getElementById('chatMessages'), chatInput=document.getElementById('chatInput');
+        function toggleChat(){ chatWindow.classList.toggle('open'); if(chatWindow.classList.contains('open')) chatInput.focus(); }
+        chatToggle.addEventListener('click',toggleChat);
+        function addMessage(txt,sender){ let d=document.createElement('div'); d.className='message '+sender; d.textContent=txt; chatMessages.appendChild(d); chatMessages.scrollTop=chatMessages.scrollHeight; }
+        function getBotResponse(t){
+            t=t.toLowerCase().trim();
+            if(t.includes('olá')||t.includes('oi')||t.includes('bom dia')) return "Olá! Pergunte-me sobre o armário, looks, lavandaria...";
+            if(t.includes('ajuda')||t.includes('como funciona')) return "Use as abas: Closet (registe peças), Daily Look (sugestão), Lavandaria, Métricas.";
+            if(t.includes('registar')||t.includes('adicionar')) return "Na aba Closet, preencha os campos e faça upload da foto.";
+            if(t.includes('look')||t.includes('visual')) return "O Daily Look cruza clima com as suas peças limpas.";
+            if(t.includes('lavar')||t.includes('sujo')) return "Peças sujas vão para Lavandaria. Pode marcá-las como limpas lá.";
+            if(t.includes('métrica')||t.includes('mala')) return "Métricas mostra diagnóstico e sugestão de mala cápsula.";
+            if(t.includes('estilo')||t.includes('dica')) return "Aposte em cores neutras para maximizar combinações!";
+            if(t.includes('obrigado')) return "De nada! Boas combinações.";
+            return "Pode reformular? Posso ajudar com o armário, looks, lavandaria...";
+        }
+        function sendMessage(){
+            let t=chatInput.value.trim(); if(!t) return;
+            addMessage(t,'user'); chatInput.value='';
+            setTimeout(()=>{ addMessage(getBotResponse(t),'bot'); },500);
+        }
+
+        renderAll();
+    </script>
+
+    <!-- Registo do Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('SW registado:', reg.scope))
+                    .catch(err => console.log('Erro no SW:', err));
+            });
+        }
+    </script>
+</body>
+</html>
